@@ -180,8 +180,8 @@ async function main(): Promise<void> {
   engine.renderer.lodScale = lod0;
   // (三潭印月 by night, a long lens on the island: its willows at their far level are solid hulls, read as rock spires —
   // ink05's open weeping trees need the near levels there; 苏堤's willows 15–70 m off read as flat grey slabs at their
-  // middle level)
-  const LOOK_LOD: Record<number, number> = { 2: 3, 5: 3 };
+  // middle level; at 3 its peaches drew their 370 k-triangle near level out to 100 m, 34–39 fps live: 2 looks the same)
+  const LOOK_LOD: Record<number, number> = { 2: 2, 5: 3 };
   const syncLod = () => { engine.renderer.lodScale = lod0 * (LOOK_LOD[engine.look?.id ?? -1] ?? 1); };
   for (const L of scene.looks ?? []) if (REF_INK[L.id] && P.get('refink') !== '0') L.ink = { ...(L.ink ?? {}), ...REF_INK[L.id] };
   engine.setScene(scene);
